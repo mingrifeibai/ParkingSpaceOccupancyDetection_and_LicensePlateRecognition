@@ -1,0 +1,51 @@
+模块A 停车位占用检测报告（SVM多特征分类器）
+==================================================
+
+训练图像: 210 张
+测试图像: 90 张
+测试车位总数: 5660
+正确检测: 5289
+准确率: 0.9345
+
+特征: 边缘密度、高频能量、局部标准差、灰度均值、连通域密度
+分类器: SVM (RBF kernel, C=1.0)
+
+技术路线:
+  预处理: 灰度化、高斯滤波、均值滤波、直方图均衡化
+  边缘检测: Canny、Sobel
+  分割: 固定阈值、Otsu阈值
+  形态学: 闭运算、开运算、面积过滤
+  频域: 理想低通、高斯低通
+  决策: SVM多特征分类
+
+失败案例 (371 个):
+  2012-11-08_09_10_32_jpg.rf.e151f17fd4b882c524e2867a0d0d6d08.jpg Space#86: true=True pred=False score=0.2465
+  2012-10-29_15_48_22_jpg.rf.7f9aae3a10a3e2d5ecbeb1ae7bd8f0cb.jpg Space#39: true=True pred=False score=0.4271
+  2012-10-29_15_48_22_jpg.rf.7f9aae3a10a3e2d5ecbeb1ae7bd8f0cb.jpg Space#82: true=True pred=False score=0.4203
+  2012-09-13_06_41_47_jpg.rf.1fc13a6e97fa1c5c3cac55a8d4d904d1.jpg Space#1: true=False pred=True score=0.5797
+  2012-09-13_06_41_47_jpg.rf.1fc13a6e97fa1c5c3cac55a8d4d904d1.jpg Space#63: true=False pred=True score=0.5513
+  2012-09-13_06_41_47_jpg.rf.1fc13a6e97fa1c5c3cac55a8d4d904d1.jpg Space#93: true=False pred=True score=0.7403
+  2012-09-13_06_41_47_jpg.rf.1fc13a6e97fa1c5c3cac55a8d4d904d1.jpg Space#94: true=False pred=True score=0.7143
+  2012-10-14_15_35_00_jpg.rf.bf769e5cbf6e2dbb6d41ef06c110c7d8.jpg Space#57: true=True pred=False score=0.2111
+  2012-11-09_18_07_05_jpg.rf.263b5afb25f60bacb99a381aebb7b4f6.jpg Space#50: true=True pred=False score=0.2938
+  2012-11-09_18_07_05_jpg.rf.263b5afb25f60bacb99a381aebb7b4f6.jpg Space#73: true=True pred=False score=0.3663
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#3: true=False pred=True score=0.6572
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#4: true=False pred=True score=0.5843
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#5: true=False pred=True score=0.9459
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#8: true=False pred=True score=0.8665
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#9: true=False pred=True score=0.7792
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#11: true=False pred=True score=0.5083
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#21: true=False pred=True score=0.9910
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#22: true=False pred=True score=0.9071
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#25: true=False pred=True score=0.8067
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#30: true=False pred=True score=0.9921
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#31: true=False pred=True score=0.9000
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#32: true=False pred=True score=0.7204
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#33: true=False pred=True score=0.8420
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#34: true=False pred=True score=0.9381
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#35: true=False pred=True score=0.6395
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#37: true=False pred=True score=0.6678
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#38: true=False pred=True score=0.7715
+  2013-03-10_07_30_01_jpg.rf.632ba6d4e55e86c4e12f87aa46d92599.jpg Space#39: true=False pred=True score=0.9928
+  2013-01-17_13_45_10_jpg.rf.dc1239458f8c7027309bfc6e78d2a1ff.jpg Space#1: true=False pred=True score=0.7662
+  2013-01-17_13_45_10_jpg.rf.dc1239458f8c7027309bfc6e78d2a1ff.jpg Space#17: true=False pred=True score=0.7667

@@ -1,0 +1,55 @@
+模块A 停车位占用检测报告（级联判断）
+==================================================
+
+测试图像: 100 张
+测试车位总数: 5728
+正确检测: 4116
+准确率: 0.7186
+
+决策机制: 五级级联判断（低密度/低占比=占用，因车辆表面平滑边缘少）
+
+判断阈值:
+1、预处理: 高斯密度<0.20且均值密度<0.19→占用, >0.24且>0.21→空闲
+2、边缘检测: Canny密度<0.19→占用, >0.23→空闲
+3、形态学: 处理后密度<0.46→占用, >0.64→空闲
+4、分割: 固定阈值占比<0.49且Otsu<0.48→占用, >0.54且>0.56→空闲
+5、频域(兜底): 理想/高斯低通高频衰减>0.06→占用
+
+技术路线:
+1、预处理: 灰度化、直方图均衡化、高斯滤波、均值滤波
+2、边缘检测: Canny(50/150)、Sobel X/Y
+3、形态学: 闭运算(5×5)、开运算(3×3)、面积过滤(<30px)
+4、分割: 固定阈值(127)、Otsu
+5、频域: 理想低通(D0=40)、高斯低通(D0=40)
+
+失败案例 (1612 个):
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#10: true=False pred=True stage=Edge
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#12: true=False pred=True stage=Edge
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#15: true=False pred=True stage=Edge
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#16: true=False pred=True stage=Pre
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#17: true=False pred=True stage=Morph
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#24: true=True pred=False stage=Freq
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#26: true=True pred=False stage=Pre
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#57: true=False pred=True stage=Pre
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#58: true=True pred=False stage=Edge
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#59: true=True pred=False stage=Pre
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#60: true=False pred=True stage=Pre
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#65: true=False pred=True stage=Seg
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#66: true=False pred=True stage=Pre
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#70: true=False pred=True stage=Seg
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#77: true=False pred=True stage=Pre
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#79: true=False pred=True stage=Pre
+  2012-10-27_17_21_08_jpg.rf.43fb3d3244a783edb61bee7a1135e99f.jpg Space#87: true=False pred=True stage=Pre
+  2012-09-13_16_55_33_jpg.rf.219a419e0516795248879ff063b5c597.jpg Space#3: true=True pred=False stage=Freq
+  2012-09-13_16_55_33_jpg.rf.219a419e0516795248879ff063b5c597.jpg Space#4: true=True pred=False stage=Edge
+  2012-09-13_16_55_33_jpg.rf.219a419e0516795248879ff063b5c597.jpg Space#9: true=True pred=False stage=Edge
+  2012-09-13_16_55_33_jpg.rf.219a419e0516795248879ff063b5c597.jpg Space#10: true=False pred=True stage=Edge
+  2012-09-13_16_55_33_jpg.rf.219a419e0516795248879ff063b5c597.jpg Space#12: true=False pred=True stage=Morph
+  2012-09-13_16_55_33_jpg.rf.219a419e0516795248879ff063b5c597.jpg Space#13: true=True pred=False stage=Pre
+  2012-09-13_16_55_33_jpg.rf.219a419e0516795248879ff063b5c597.jpg Space#16: true=False pred=True stage=Edge
+  2012-09-13_16_55_33_jpg.rf.219a419e0516795248879ff063b5c597.jpg Space#18: true=True pred=False stage=Pre
+  2012-09-13_16_55_33_jpg.rf.219a419e0516795248879ff063b5c597.jpg Space#19: true=True pred=False stage=Pre
+  2012-09-13_16_55_33_jpg.rf.219a419e0516795248879ff063b5c597.jpg Space#21: true=True pred=False stage=Freq
+  2012-09-13_16_55_33_jpg.rf.219a419e0516795248879ff063b5c597.jpg Space#22: true=True pred=False stage=Freq
+  2012-09-13_16_55_33_jpg.rf.219a419e0516795248879ff063b5c597.jpg Space#26: true=True pred=False stage=Freq
+  2012-09-13_16_55_33_jpg.rf.219a419e0516795248879ff063b5c597.jpg Space#29: true=True pred=False stage=Freq
